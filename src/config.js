@@ -1,6 +1,6 @@
 // Address of the existing AMARÉL API (the Express backend of the web project).
 // Set EXPO_PUBLIC_API_URL in the .env file (see .env.example).
-const raw = process.env.EXPO_PUBLIC_API_URL || 'http://10.0.2.2:5000';
+const raw = process.env.EXPO_PUBLIC_API_URL || 'https://amarel.onrender.com';
 export const API_URL = raw.replace(/\/+$/, '');
 
 // The free Render tier can take about 50 s to wake up, so the app waits a while before giving up.
