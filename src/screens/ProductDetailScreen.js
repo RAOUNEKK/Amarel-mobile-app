@@ -79,8 +79,8 @@ export default function ProductDetailScreen({ route, navigation }) {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
-      <ScrollView contentContainerStyle={{ paddingBottom: 150 }} showsVerticalScrollIndicator={false}>
-        <View style={{ width, height: width * 1.1, backgroundColor: colors.secondary }}>
+      <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 150 }} showsVerticalScrollIndicator={false}>
+        <View style={{ width, height: width * 0.85, backgroundColor: colors.secondary }}>
           {src ? <Image source={src} style={{ width: '100%', height: '100%' }} resizeMode="cover" accessibilityIgnoresInvertColors /> : null}
           <View style={{ position: 'absolute', top: insets.top + 8, left: 16, right: 16, flexDirection: 'row', justifyContent: 'space-between' }}>
             <IconButton icon="chevron-left" label={t('Back')} onPress={() => navigation.goBack()} tone="dark" />
@@ -110,7 +110,9 @@ export default function ProductDetailScreen({ route, navigation }) {
             <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: soldOut ? colors.destructive : colors.foreground }} />
             <Text style={{ fontFamily: fonts.medium, fontSize: 13, color: soldOut ? colors.destructive : colors.foreground }}>{stockLabel}</Text>
           </View>
-          <Text style={{ marginTop: 6, fontFamily: fonts.regular, fontSize: 14.5, lineHeight: 23, color: colors.foreground }}>{product.description}</Text>
+          {product.description ? (
+            <Text style={{ marginTop: 6, fontFamily: fonts.regular, fontSize: 14.5, lineHeight: 23, color: colors.foreground }}>{product.description}</Text>
+          ) : null}
           {inCart > 0 ? <Text style={{ fontFamily: fonts.regular, fontSize: 13, color: colors.mutedForeground }}>{t('{n} already in your cart', { n: inCart })}</Text> : null}
           {error ? <Text style={{ fontFamily: fonts.regular, fontSize: 12.5, color: colors.destructive }}>{t('Could not refresh this piece:')} {error}</Text> : null}
         </FadeIn>
@@ -123,25 +125,24 @@ export default function ProductDetailScreen({ route, navigation }) {
           right: 0,
           bottom: 0,
           paddingHorizontal: 20,
-          paddingTop: 16,
-          paddingBottom: insets.bottom + 14,
+          paddingTop: 14,
+          paddingBottom: insets.bottom + 12,
           backgroundColor: colors.background,
           borderTopWidth: 1,
           borderTopColor: colors.border,
           gap: 12,
         }}
       >
-        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
           <Stepper value={qty} onChange={setQty} min={1} max={Math.max(1, product.stock)} />
-          <Text style={{ fontFamily: fonts.semibold, fontSize: 16 }}>{formatPrice(product.price * qty)}</Text>
+          <Button
+            style={{ flex: 1 }}
+            title={soldOut ? t('Sold out') : added ? t('Added to cart') : `${t('Add to cart')} · ${formatPrice(product.price * qty)}`}
+            icon={added ? 'check' : 'shopping-bag'}
+            disabled={soldOut}
+            onPress={handleAdd}
+          />
         </View>
-        <Button
-          title={soldOut ? t('Sold out') : added ? t('Added to cart') : t('Add to cart')}
-          icon={added ? 'check' : 'shopping-bag'}
-          disabled={soldOut}
-          onPress={handleAdd}
-        />
-        <Button title={t('Back to products')} variant="ghost" small onPress={() => navigation.goBack()} />
       </View>
     </View>
   );
